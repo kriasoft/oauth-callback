@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    // `const { a, ...rest } = obj` is how the adapter drops fields, and a
+    // leading underscore marks a parameter kept only for its type.
+    "no-unused-vars": [
+      "warn",
+      { "ignoreRestSiblings": true, "argsIgnorePattern": "^_" }
+    ]
+  }
+}
