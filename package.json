@@ -82,7 +82,7 @@
     "bun-types": "^1.4.4",
     "mermaid": "^12.2.0",
     "open": "^11.0.4",
-    "prettier": "^3.9.10",
+    "oxfmt": "^0.82.0",
     "publint": "^0.3.25",
     "srcpack": "^1.0.0",
     "typescript": "^7.0.2",
@@ -90,20 +90,13 @@
     "vitepress-plugin-llms": "^1.14.0",
     "vitepress-plugin-mermaid": "^2.0.17"
   },
-  "prettier": {
-    "trailingComma": "all",
-    "tabWidth": 2,
-    "semi": true,
-    "singleQuote": false,
-    "endOfLine": "lf"
-  },
   "scripts": {
     "build": "bun run scripts/build.ts",
     "clean": "rm -rf dist",
     "test": "bun test test",
     "typecheck": "tsc -p tsconfig.json",
-    "format": "bun prettier --write .",
-    "format:check": "bun prettier --check .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "lint:package": "publint",
     "validate": "bun run format:check && bun run typecheck && bun run test && bun run build && bun run lint:package",
     "example:demo": "bun run examples/demo.ts",
