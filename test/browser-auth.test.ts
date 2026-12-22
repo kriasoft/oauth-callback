@@ -959,8 +959,10 @@ describe("credentials", () => {
     mock.knobs.requiredScope = "admin";
     await expect(b.listTools()).rejects.toBeInstanceOf(UnauthorizedError);
     await auth.connect(b); // step-up: tokens now carry "admin"
-    // The stale refresh is aborted and its request succeeds with the newer tokens.
-    expect(await refreshing).toEqual({ tools: [] });
+    // The stale refresh is aborted: superseded, so connect() and a retry use the newer tokens.
+    expect(await refreshing).toBeInstanceOf(UnauthorizedError);
+    await auth.connect(a);
+    expect(await a.listTools()).toEqual({ tools: [] });
     release(); // where the stale refresh response would have landed
     await sleep(20);
     expect(JSON.parse(store.value!).tokens.scope).toContain("admin");
