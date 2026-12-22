@@ -195,6 +195,9 @@ export async function startMockServer(options: MockOptions = {}) {
       return json(res, 400, { error: "unsupported_grant_type" });
     }
     if (path === "/mcp") {
+      // No GET stream. The SDK probes for one in the background after connecting, so it is
+      // refused before any knob applies: a late probe must not use up a test's 401 or 403.
+      if (req.method !== "POST") return json(res, 405, {});
       const token = req.headers.authorization?.replace(/^Bearer /, "");
       mcpTokens.push(token);
       const rejected = knobs.rejectNext;
@@ -222,7 +225,6 @@ export async function startMockServer(options: MockOptions = {}) {
             "WWW-Authenticate": `Bearer error="insufficient_scope", scope="${knobs.requiredScope}", resource_metadata="${metadata}"`,
           },
         );
-      if (req.method !== "POST") return json(res, 405, {});
       const message = JSON.parse(await readBody(req));
       if (!("id" in message)) {
         res.writeHead(202).end();
