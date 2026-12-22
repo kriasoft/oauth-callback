@@ -13,7 +13,8 @@ const build = () => new URL(`${AUTHORIZE}?client_id=app`);
 describe("builder form", () => {
   test("binds 127.0.0.1 on an OS port and appends redirect_uri and state", async () => {
     let ctx:
-      { redirectUri: string; state: string; signal: AbortSignal } | undefined;
+      | { redirectUri: string; state: string; signal: AbortSignal }
+      | undefined;
     let launched: URL | undefined;
     const result = await getAuthCode(
       (c) => {
